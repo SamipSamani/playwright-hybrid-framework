@@ -1,0 +1,67 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: Run Playwright Suite (UI + API)
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+
+    # Test environment for the assessment.
+    # In production, swap these to ${{ secrets.* }} references and store
+    # values under repo Settings → Secrets and variables → Actions.
+    env:
+      BASE_URL_UI: https://www.saucedemo.com
+      BASE_URL_API: https://dummyjson.com
+      STANDARD_USER: standard_user
+      STANDARD_PASSWORD: secret_sauce
+      API_USERNAME: emilys
+      API_PASSWORD: emilyspass
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npm test
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report
+          path: reports/html
+          retention-days: 14
+
+      - name: Upload JSON results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results-json
+          path: reports/results.json
+          retention-days: 14
+
+      - name: Upload test-results (traces, screenshots, videos)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 14

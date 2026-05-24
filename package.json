@@ -1,0 +1,27 @@
+{
+  "name": "orderloop-playwright",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=chromium",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report reports/html",
+    "trace": "playwright show-trace"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["playwright", "automation", "qa", "e2e", "api-testing"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "Hybrid UI (SauceDemo) and API (DummyJSON) Playwright test framework.",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "ajv": "^8.20.0",
+    "dotenv": "^17.4.2"
+  }
+}

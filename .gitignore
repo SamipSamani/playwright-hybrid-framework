@@ -1,0 +1,15 @@
+node_modules/
+.env
+playwright-report/
+reports/
+test-results/
+blob-report/
+playwright/.cache/
+*.log
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.history/
+.cursor/
+*.swp
